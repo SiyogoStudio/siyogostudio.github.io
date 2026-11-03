@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIS: Blok Bulmaca & Patlat — Siyogo</title>
+<meta name="description" content="Parçaları katman katman diz, 2000 bulmacayı çöz, Patlat'ta rekor kır! Ücretsiz Android bulmaca oyunu.">
+<meta property="og:title" content="TRIS: Blok Bulmaca & Patlat">
+<meta property="og:description" content="Parçaları katman katman diz, 2000 bulmacayı çöz, Patlat'ta rekor kır!">
+<meta property="og:image" content="https://siyogostudio.github.io/img/og_tr.jpg">
+<meta property="og:url" content="https://siyogostudio.github.io/tris">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#66AE72">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F5F0E8; --surface: #FFFDF8; --ink: #2B2416; --muted: #6B5E48;
+    --green: #4CAF50; --green-dark: #2E7D32; --border: #E6DCCB; --gold: #E8A93A;
+    --shadow: 0 10px 30px rgba(60, 45, 20, .12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1B1A17; --surface: #25231F; --ink: #F2EDE4; --muted: #B5AC9C;
+      --green: #66BB6A; --green-dark: #81C784; --border: #3A362F; --gold: #F0B95A;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .4);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 Nunito, system-ui, sans-serif; overflow-x: hidden;
+  }
+  h1, h2, h3 { font-family: "Baloo 2", Nunito, sans-serif; line-height: 1.15; margin: 0; }
+  a { color: var(--green-dark); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+
+  /* Üst çubuk */
+  .top { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+  .brand { display: flex; align-items: center; min-height: 44px; }
+  .brand img { width: 112px; height: auto; display: block; }
+  .lang { display: flex; border: 1.5px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .lang button {
+    font: 700 13px Nunito, sans-serif; color: var(--muted); background: none; border: 0;
+    padding: 8px 14px; cursor: pointer; min-height: 40px;
+  }
+  .lang button[aria-pressed="true"] { background: var(--green); color: #fff; }
+
+  /* Giriş */
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding: 32px 0 56px; }
+  .hero-icon { width: 88px; height: 88px; border-radius: 22px; box-shadow: var(--shadow); display: block; }
+  .hero h1 { font-size: clamp(36px, 6vw, 58px); font-weight: 800; margin: 18px 0 12px; }
+  .hero h1 span { color: var(--green); }
+  .hero p.lead { font-size: 19px; color: var(--muted); margin: 0 0 26px; max-width: 30em; }
+  .play {
+    display: inline-flex; align-items: center; gap: 12px; text-decoration: none;
+    background: #111; color: #fff; border-radius: 14px; padding: 12px 22px 12px 18px;
+    box-shadow: var(--shadow); transition: transform .15s ease;
+  }
+  a.play:hover { transform: translateY(-2px); }
+  /* Mağaza linki yokken "Yakında" etiketi: tıklanır gibi durmaz */
+  span.play { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--border); }
+  .play svg { width: 28px; height: 28px; flex: none; }
+  .play small { display: block; font-size: 11px; letter-spacing: .5px; opacity: .8; text-transform: uppercase; }
+  .play strong { display: block; font: 600 20px/1.1 "Baloo 2", sans-serif; }
+  .free { margin-top: 12px; font-size: 14px; color: var(--muted); }
+  .hero-shot { justify-self: center; position: relative; }
+  .phone {
+    width: min(300px, 70vw); aspect-ratio: 9 / 16; border-radius: 34px; overflow: hidden;
+    border: 8px solid #1d1b18; box-shadow: var(--shadow); background: #000;
+  }
+  .phone img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Bölümler */
+  section { padding: 56px 0; }
+  section h2 { font-size: clamp(28px, 4.5vw, 40px); font-weight: 800; text-align: center; margin-bottom: 8px; }
+  section p.sub { text-align: center; color: var(--muted); margin: 0 auto 32px; max-width: 34em; }
+
+  .video {
+    max-width: 860px; margin: 0 auto; border-radius: 20px; overflow: hidden;
+    box-shadow: var(--shadow); background: #000; aspect-ratio: 16 / 9;
+  }
+  .video video { width: 100%; height: 100%; display: block; }
+
+  .shots {
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 8px 16px 20px; margin: 0 -16px; scrollbar-width: thin;
+  }
+  .shots img {
+    flex: none; width: 220px; height: auto; aspect-ratio: 9 / 16; border-radius: 18px;
+    scroll-snap-align: center; box-shadow: var(--shadow); background: var(--surface);
+  }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feature {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 22px; box-shadow: 0 2px 8px rgba(60, 45, 20, .05);
+  }
+  .feature .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--green) 14%, transparent); color: var(--green-dark); }
+  .feature .ico svg { width: 24px; height: 24px; }
+  .feature h3 { font-size: 21px; font-weight: 800; margin: 10px 0 6px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .cta { text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 44px 20px; }
+  .cta h2 { margin-bottom: 18px; }
+
+  footer { padding: 36px 0 48px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-bottom: 10px; }
+  footer a { color: var(--muted); font-weight: 700; text-decoration: none; display: inline-block; padding: 10px 4px; }
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 8px; }
+  ::selection { background: var(--green); color: #fff; }
+  footer a:hover { color: var(--green-dark); }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; text-align: center; gap: 28px; padding-top: 12px; }
+    .hero p.lead { margin-left: auto; margin-right: auto; }
+    .hero-icon { margin: 0 auto; }
+    .features { grid-template-columns: 1fr; }
+    .shots img { width: 180px; }
+    section { padding: 40px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .play { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/" aria-label="Siyogo"><img src="img/tris-logo.svg" alt="TRIS" width="104" height="51"></a>
+    <div class="lang" role="group" aria-label="Dil / Language">
+      <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <img class="hero-icon" src="img/icon.png" alt="" width="88" height="88">
+        <h1 data-i18n-html="h1">Katman katman diz,<br><span>bulmacayı çöz.</span></h1>
+        <p class="lead" data-i18n="lead">TRIS, blok yerleştirmeyi katmanlarla birleştiren rahatlatıcı bir bulmaca oyunu. Basit başlar, zamanla seni gerçekten düşündürür.</p>
+        <span class="play" data-store>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Z"/><path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c1-.6 1-2 0-2.5l-3.9-2.1Z"/><path fill="#4285F4" d="M13.4 12 3.6 22.2c.4.2.9.2 1.4 0l11.8-6.8-3.4-3.4Z"/><path fill="#EA4335" d="M3.6 1.8 13.4 12l3.4-3.4L5 1.8c-.5-.3-1-.3-1.4 0Z"/></svg>
+          <span><small data-i18n="get">Yakında</small><strong>Google Play</strong></span>
+        </span>
+        <p class="free" data-i18n="free">Ücretsiz · 8 dil · İnternetsiz de oynanır</p>
+      </div>
+      <div class="hero-shot">
+        <div class="phone"><img data-shot="1" src="img/tr_01.webp" alt="" width="540" height="960"></div>
+      </div>
+    </div>
+
+    <section aria-labelledby="v-title">
+      <h2 id="v-title" data-i18n="videoTitle">34 saniyede TRIS</h2>
+      <p class="sub" data-i18n="videoSub">Beş katman, tek çözüm. Bir de kafa dinlemek için Patlat modu.</p>
+      <div class="video">
+        <video controls preload="none" playsinline poster="img/promo_tr.jpg" data-video>
+          <source src="img/promo_tr.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section aria-labelledby="s-title">
+      <h2 id="s-title" data-i18n="shotsTitle">Oyundan görüntüler</h2>
+      <p class="sub" data-i18n="shotsSub">Kaydırarak bak.</p>
+      <div class="shots" tabindex="0">
+        <img data-shot="1" src="img/tr_01.webp" alt="" loading="lazy" width="540" height="960">
+        <img data-shot="2" src="img/tr_02.webp" alt="" loading="lazy" width="540" height="960">
+        <img data-shot="3" src="img/tr_03.webp" alt="" loading="lazy" width="540" height="960">
+        <img data-shot="4" src="img/tr_04.webp" alt="" loading="lazy" width="540" height="960">
+        <img data-shot="5" src="img/tr_05.webp" alt="" loading="lazy" width="540" height="960">
+        <img data-shot="6" src="img/tr_06.webp" alt="" loading="lazy" width="540" height="960">
+        <img data-shot="7" src="img/tr_07.webp" alt="" loading="lazy" width="540" height="960">
+        <img data-shot="8" src="img/tr_08.webp" alt="" loading="lazy" width="540" height="960">
+      </div>
+    </section>
+
+    <section aria-labelledby="f-title">
+      <h2 id="f-title" data-i18n="featTitle">Neler var?</h2>
+      <p class="sub" data-i18n="featSub">Kısa molalar için de, uzun akşamlar için de.</p>
+      <div class="features">
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM13 13h7v7h-7z"/></svg></div><h3 data-i18n="f1t">2000 bulmaca</h3><p data-i18n="f1p">25 dünya, kolaydan zora yavaş yavaş artan bir yolculuk.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg></div><h3 data-i18n="f2t">Patlat modu</h3><p data-i18n="f2p">8×8 tahtada satırları doldur, patlat, kombo yap, rekorunu geç.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><h3 data-i18n="f3t">Günlük bulmaca</h3><p data-i18n="f3p">Her gün yeni bir bulmaca, seri ödülleri ve kaçırdığın günler için arşiv.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0 0 12 3z"/></svg></div><h3 data-i18n="f4t">Asla takılı kalma</h3><p data-i18n="f4p">İpucu doğru parçayı ve yerini gösterir. Hiçbir bölümde mahsur kalmazsın.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="8.5" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="15.5" cy="10" r="1.2"/><path d="M12 20.5c-1.5 0-2-1.5-1-2.5s.5-2.5-1-2.5"/></svg></div><h3 data-i18n="f5t">5 tema</h3><p data-i18n="f5p">Klasik, Ahşap, Mermer, Şeker ve Neon Gece. Her biri renkleri ve sesleri değiştirir.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/></svg></div><h3 data-i18n="f6t">Rahat bir atmosfer</h3><p data-i18n="f6p">Sakin müzik, istersen yağmur ya da şömine sesi. Telefonunda müzik çalıyorsa bölmez.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="cta">
+        <h2 data-i18n="ctaTitle">İlk bulmacan seni bekliyor</h2>
+        <span class="play" data-store>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2Z"/><path fill="#FBBC04" d="m16.8 8.6-3.4 3.4 3.4 3.4 3.9-2.2c1-.6 1-2 0-2.5l-3.9-2.1Z"/><path fill="#4285F4" d="M13.4 12 3.6 22.2c.4.2.9.2 1.4 0l11.8-6.8-3.4-3.4Z"/><path fill="#EA4335" d="M3.6 1.8 13.4 12l3.4-3.4L5 1.8c-.5-.3-1-.3-1.4 0Z"/></svg>
+          <span><small data-i18n="get">Yakında</small><strong>Google Play</strong></span>
+        </span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <nav>
+      <a data-privacy href="privacy-tr" data-i18n="privacy">Gizlilik Politikası</a>
+      <a href="mailto:siyogostudio@gmail.com" data-i18n="contact">İletişim</a>
+    </nav>
+    <div>© 2026 Siyogo · siyogostudio@gmail.com</div>
+  </footer>
+</div>
+
+<script>
+  // Oyun yayına girince linki buraya yaz; "Yakında" etiketleri kendiliğinden Play düğmesine döner.
+  const STORE = '';
+
+  const T = {
+    tr: {
+      title: 'TRIS: Blok Bulmaca & Patlat — Siyogo',
+      h1: 'Katman katman diz,<br><span>bulmacayı çöz.</span>',
+      lead: 'TRIS, blok yerleştirmeyi katmanlarla birleştiren rahatlatıcı bir bulmaca oyunu. Basit başlar, zamanla seni gerçekten düşündürür.',
+      get: STORE ? 'Hemen indir' : 'Yakında', free: 'Ücretsiz · 8 dil · İnternetsiz de oynanır',
+      videoTitle: '34 saniyede TRIS', videoSub: 'Beş katman, tek çözüm. Bir de kafa dinlemek için Patlat modu.',
+      shotsTitle: 'Oyundan görüntüler', shotsSub: 'Kaydırarak bak.',
+      featTitle: 'Neler var?', featSub: 'Kısa molalar için de, uzun akşamlar için de.',
+      f1t: '2000 bulmaca', f1p: '25 dünya, kolaydan zora yavaş yavaş artan bir yolculuk.',
+      f2t: 'Patlat modu', f2p: '8×8 tahtada satırları doldur, patlat, kombo yap, rekorunu geç.',
+      f3t: 'Günlük bulmaca', f3p: 'Her gün yeni bir bulmaca, seri ödülleri ve kaçırdığın günler için arşiv.',
+      f4t: 'Asla takılı kalma', f4p: 'İpucu doğru parçayı ve yerini gösterir. Hiçbir bölümde mahsur kalmazsın.',
+      f5t: '5 tema', f5p: 'Klasik, Ahşap, Mermer, Şeker ve Neon Gece. Her biri renkleri ve sesleri değiştirir.',
+      f6t: 'Rahat bir atmosfer', f6p: 'Sakin müzik, istersen yağmur ya da şömine sesi. Telefonunda müzik çalıyorsa bölmez.',
+      ctaTitle: 'İlk bulmacan seni bekliyor', privacy: 'Gizlilik Politikası', contact: 'İletişim',
+    },
+    en: {
+      title: 'TRIS: Block Puzzle & Blast — Siyogo',
+      h1: 'Stack it layer by layer,<br><span>solve the puzzle.</span>',
+      lead: 'TRIS is a relaxing block puzzle game that adds layers to classic block placing. Easy to start, and it slowly makes you really think.',
+      get: STORE ? 'Get it on' : 'Coming soon', free: 'Free · 8 languages · Plays offline',
+      videoTitle: 'TRIS in 34 seconds', videoSub: 'Five layers, one solution. Plus Blast mode when you just want to unwind.',
+      shotsTitle: 'Screenshots', shotsSub: 'Swipe to see more.',
+      featTitle: "What's inside", featSub: 'For quick breaks and long evenings alike.',
+      f1t: '2000 puzzles', f1p: '25 worlds with a gentle difficulty curve.',
+      f2t: 'Blast mode', f2p: 'Fill rows on an 8×8 board, blast them, chain combos, beat your best.',
+      f3t: 'Daily puzzle', f3p: 'A new puzzle every day, streak rewards and an archive for days you missed.',
+      f4t: 'Never stuck', f4p: 'A hint shows the right piece and where it goes. No level can stop you for good.',
+      f5t: '5 themes', f5p: 'Classic, Wood, Marble, Candy and Neon Night. Each changes the colors and sounds.',
+      f6t: 'A calm vibe', f6p: "Soft music, plus optional rain or fireplace sounds. Won't interrupt your own music.",
+      ctaTitle: 'Your first puzzle is waiting', privacy: 'Privacy Policy', contact: 'Contact',
+    },
+  };
+
+  function setLang(lang) {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t[el.dataset.i18n]; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t[el.dataset.i18nHtml]; });
+    document.querySelectorAll('[data-shot]').forEach(img => { img.src = `img/${lang}_0${img.dataset.shot}.webp`; });
+    const v = document.querySelector('[data-video]');
+    v.poster = `img/promo_${lang}.jpg`;
+    v.querySelector('source').src = `img/promo_${lang}.mp4`;
+    v.load();
+    document.querySelector('[data-privacy]').href = `privacy-${lang}`;
+    document.querySelectorAll('a[data-store]').forEach(a => { a.href = `${STORE}&hl=${lang}`; });
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    try { localStorage.setItem('tris_lang', lang); } catch (e) {}
+  }
+
+  if (STORE) document.querySelectorAll('[data-store]').forEach(el => {
+    const a = document.createElement('a');
+    a.className = el.className; a.dataset.store = ''; a.href = STORE; a.rel = 'noopener';
+    a.append(...el.childNodes); el.replaceWith(a);
+  });
+
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+
+  let initial = 'tr';
+  try {
+    const saved = localStorage.getItem('tris_lang');
+    const param = new URLSearchParams(location.search).get('lang');
+    initial = param || saved || ((navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en');
+  } catch (e) {}
+  if (!T[initial]) initial = 'en';
+  if (initial !== 'tr') setLang(initial);
+</script>
+</body>
+</html>

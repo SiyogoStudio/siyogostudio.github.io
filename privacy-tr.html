@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIS — Gizlilik Politikası</title>
+<link rel="icon" href="favicon.png">
+<style>
+  :root {
+    --bg: #F5F0E8;
+    --surface: #FFFFFF;
+    --ink: #2A2318;
+    --muted: #6B5B44;
+    --rule: #E0D8CC;
+    --accent: #388E3C;
+    --warn-bg: #FFF3E0;
+    --warn-border: #FFCC80;
+    --warn-ink: #8A5A2B;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17130D;
+      --surface: #231C14;
+      --ink: #F2EADC;
+      --muted: #A3937B;
+      --rule: #382F24;
+      --accent: #7FD083;
+      --warn-bg: #33240F;
+      --warn-border: #6B4A1E;
+      --warn-ink: #E0A566;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 40px 20px 80px; }
+  header { border-bottom: 2px solid var(--rule); padding-bottom: 20px; margin-bottom: 28px; }
+  h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0; font-size: 0.95rem; }
+  h2 {
+    font-size: 1.2rem; margin: 34px 0 10px;
+    padding-bottom: 6px; border-bottom: 1px solid var(--rule);
+  }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+  .lead {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 8px;
+  }
+  .lead strong { color: var(--accent); }
+  .note {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-ink);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 0.93rem;
+    margin: 18px 0;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-size: 0.94rem; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+  code { background: var(--surface); border: 1px solid var(--rule); border-radius: 5px; padding: 1px 5px; font-size: 0.88em; }
+  footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.88rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>TRIS — Gizlilik Politikası</h1>
+  <p class="sub">Son güncelleme: 17 Ekim 2026 · Geliştirici: Siyogo</p>
+</header>
+
+<div class="lead">
+  <p><strong>TRIS sizden hiçbir kişisel bilgi istemez.</strong></p>
+  <p style="margin:0">Hesap açmanız, giriş yapmanız, adınızı ya da e-postanızı vermeniz gerekmez.
+  Oyun ilerlemeniz yalnızca kendi cihazınızda tutulur. Oyun ücretsizdir; reklamlarla ve isteğe bağlı uygulama içi satın almalarla desteklenir.
+  Reklamlar, satın almalar ve hata raporları için bazı teknik bilgiler aşağıda anlatılan Google hizmetlerine gider.</p>
+</div>
+
+<h2>1. Cihazınızda saklananlar</h2>
+<p>Aşağıdaki bilgiler yalnızca cihazınızın yerel depolama alanında tutulur, bize gönderilmez:</p>
+
+<table>
+  <tr><th>Ne</th><th>Ne için</th></tr>
+  <tr><td>Tamamlanan bulmacalar</td><td>İlerlemenizi kaldığınız yerden sürdürmek</td></tr>
+  <tr><td>Jeton bakiyeniz</td><td>Oyun içi ipucu ve katman atlama</td></tr>
+  <tr><td>Yarım kalmış oyun durumu</td><td>Uygulamayı kapatıp açtığınızda devam edebilmek</td></tr>
+  <tr><td>Günlük bulmaca geçmişi ve seriniz</td><td>Günlük bulmaca takvimi ve seri ödülleri</td></tr>
+  <tr><td>Kazanılan rozetler ve Patlat rekorunuz</td><td>Başarım ekranı ve rekor gösterimi</td></tr>
+  <tr><td>Ayarlarınız (müzik, ses, titreşim, dil, tema, hatırlatıcı)</td><td>Tercihlerinizi hatırlamak</td></tr>
+  <tr><td>Satın alım kayıtları (Google Play işlem numarası)</td><td>Satın aldığınız jetonun iki kez ya da hiç verilmemesini önlemek, reklamsız oynama hakkını geri yüklemek</td></tr>
+</table>
+
+<p>Uygulamayı sildiğinizde bu verilerin tamamı cihazınızdan silinir.</p>
+
+<h2>2. Reklamlar (Google AdMob)</h2>
+<p>TRIS ücretsizdir ve Google AdMob üzerinden reklam gösterir: isteğe bağlı ödüllü videolar
+(ör. ek jeton, ipucu) ve bölümler arasında seyrek, kısa tam ekran reklamlar. Uygulamada banner reklam yoktur.</p>
+<ul>
+  <li>Oyun çocuklar tarafından da oynanabildiği için <strong>tüm reklam istekleri "çocuğa yönelik" olarak işaretlenir</strong>.
+  Bu nedenle <strong>kişiselleştirilmiş (ilgi alanına göre) reklam gösterilmez</strong> ve yalnızca her yaşa uygun reklamlar istenir.</li>
+  <li>Uygulama <strong>reklam kimliğini (Advertising ID) kullanmaz</strong>; bu izin uygulamadan kaldırılmıştır.</li>
+  <li>Reklamı gösterebilmek için Google; IP adresi, cihaz modeli, işletim sistemi sürümü ve reklamla etkileşim
+  (ör. reklamın gösterilmesi, tıklanması) gibi teknik bilgileri işleyebilir.</li>
+  <li>Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'deki oyunculara reklamdan önce Google'ın izin penceresi gösterilir.
+  Tercihinizi daha sonra oyunun Ayarlar bölümünden değiştirebilirsiniz.</li>
+</ul>
+<p>Google'ın verileri nasıl kullandığı: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></p>
+
+<h2>2a. Uygulama içi satın almalar (Google Play)</h2>
+<p>Jeton paketleri, "Reklamsız" ve "Başlangıç Paketi" isteğe bağlıdır; oyunun tamamı satın alma yapmadan oynanabilir.</p>
+<ul>
+  <li>Ödeme tamamen <strong>Google Play</strong> üzerinden yapılır. Kart ya da ödeme bilgilerinizi <strong>biz hiç görmeyiz</strong>.</li>
+  <li>Uygulama Google Play'den yalnızca hangi ürünün alındığını ve işlemin onay numarasını alır; bunu ürünü vermek
+  ve "Reklamsız" hakkınızı yeni bir cihazda geri yüklemek için kullanır.</li>
+  <li>Hangi ürünün alındığı, aşağıdaki kullanım istatistiklerine kimliğinizle ilişkilendirilmeden kaydedilir.</li>
+</ul>
+<p>Google'ın ödeme verilerini nasıl işlediği: <a href="https://payments.google.com/payments/apis-secure/u/0/get_legal_document?ldo=0&ldt=privacynotice">Google Payments Gizlilik Bildirimi</a></p>
+
+<h2>3. Hata raporları ve kullanım istatistikleri (Google Firebase)</h2>
+<p>Oyunu düzeltebilmek ve geliştirebilmek için Google Firebase Crashlytics ve Firebase Analytics kullanılır:</p>
+<ul>
+  <li><strong>Çökme raporları:</strong> Oyun çökerse cihaz modeli, işletim sistemi sürümü, uygulama sürümü ve hatanın
+  teknik ayrıntısı gönderilir.</li>
+  <li><strong>Kullanım istatistikleri:</strong> "bölüm tamamlandı", "ipucu kullanıldı", "öğretici bitti" gibi oyun içi olaylar
+  ile ülke ve cihaz türü gibi genel bilgiler. Bu veriler yalnızca toplu olarak, hangi bölümlerin zor olduğunu ve
+  oyunun nerede sorun çıkardığını anlamak için incelenir.</li>
+  <li><strong>Uzaktan ayarlar (Firebase Remote Config):</strong> Oyun açılırken reklam sıklığı, jeton ödülleri ve
+  kampanyalar gibi oyun ayarlarını Firebase'den indirir. Bunun için yalnızca aşağıdaki kurulum kimliği kullanılır.</li>
+</ul>
+<p>Bu veriler adınızla, e-postanızla ya da reklam kimliğinizle ilişkilendirilmez; reklam amacıyla kullanılmaz
+ve satılmaz. Firebase rastgele üretilmiş bir kurulum kimliği kullanır; uygulama silinince bu kimlik de geçersiz olur.</p>
+
+<h2>3a. Oyun güncellemeleri (Expo)</h2>
+<p>Küçük hata düzeltmelerini mağaza güncellemesi beklemeden gönderebilmek için Expo'nun güncelleme hizmeti
+(EAS Update, Expo / 650 Industries, Inc.) kullanılır. Oyun açılırken güncelleme olup olmadığını sorar; bu sırada
+Expo'ya uygulama sürümü, işletim sistemi ve <strong>rastgele üretilmiş bir kurulum numarası</strong> gider. Bu numara
+yalnızca güncellemeyi alan cihaz sayısını hesaplamak için kullanılır; adınızla, e-postanızla ya da reklam kimliğinizle
+ilişkilendirilmez. Ayrıntılar: <a href="https://expo.dev/privacy" rel="noopener">expo.dev/privacy</a></p>
+
+<h2>4. Toplamadıklarımız</h2>
+<ul>
+  <li>Ad, e-posta, telefon numarası veya başka bir kimlik bilgisi</li>
+  <li>Konum bilgisi (GPS)</li>
+  <li>Rehber, fotoğraf, dosya veya cihazınızdaki diğer içerikler</li>
+  <li>Ses veya görüntü kaydı</li>
+  <li>Reklam kimliği</li>
+</ul>
+
+<h2>5. İnternet bağlantısı</h2>
+<p>Oyunun kendisi internetsiz oynanır. İnternet bağlantısı yalnızca reklam göstermek, hata raporu/istatistik
+göndermek ve oyun güncellemelerini kontrol etmek için kullanılır. İnternet yoksa oyun normal şekilde çalışmaya devam eder.</p>
+
+<h2>6. Bildirimler</h2>
+<p>Günlük bulmaca hatırlatıcısını <strong>siz açarsanız</strong> uygulama cihazınızda yerel bir bildirim planlar.
+Bu bildirimler cihazınızda oluşturulur, hiçbir sunucudan gönderilmez. Hatırlatıcıyı Ayarlar'dan istediğiniz zaman kapatabilirsiniz.</p>
+
+<h2>7. Sonuç paylaşımı</h2>
+<p>Bir bulmacayı çözdükten sonra "paylaş" düğmesine basarsanız cihazınızın kendi paylaşım penceresi açılır.
+Metnin nereye gönderileceğine yalnızca siz karar verirsiniz; biz bunu görmeyiz.</p>
+
+<h2>8. İzinler</h2>
+<table>
+  <tr><th>İzin</th><th>Neden</th></tr>
+  <tr><td>İnternet ve ağ durumu</td><td>Reklam gösterme ve hata raporu/istatistik gönderme.</td></tr>
+  <tr><td>Titreşim</td><td>Parça yerleştirirken dokunsal geri bildirim. Ayarlar'dan kapatılabilir.</td></tr>
+  <tr><td>Bildirim gönderme</td><td>Günlük bulmaca hatırlatıcısı. Yalnızca siz açarsanız istenir.</td></tr>
+  <tr><td>Yeniden başlatmada çalışma, uyanık tutma</td><td>Planlanmış hatırlatıcının cihaz yeniden başladıktan sonra da çıkabilmesi.</td></tr>
+  <tr><td>Ses ayarları</td><td>Müzik ve ses efektleri.</td></tr>
+</table>
+<p><strong>Uygulama mikrofona, kameraya, konuma, rehbere veya dosyalarınıza erişmez.</strong></p>
+
+<h2>9. Çocuklar</h2>
+<p>TRIS her yaşa uygun bir bulmaca oyunudur. Çocuklardan bilerek kişisel bilgi toplamayız. Reklamlar çocuğa yönelik
+olarak işaretlenir ve kişiselleştirilmez. Uygulamada sohbet, oyuncular arası iletişim veya kullanıcı içeriği paylaşımı yoktur.
+Bir çocuğun bize kişisel bilgi ilettiğini düşünüyorsanız aşağıdaki adresten bize yazın, silelim.</p>
+
+<h2 id="veri-silme">Verilerinizin silinmesi</h2>
+<p>TRIS (geliştirici: Siyogo) hesap açtırmaz; adınızı, e-postanızı ya da telefonunuzu bilmeyiz. Verilerinizi silmek için:</p>
+<ul>
+  <li><strong>Cihazdaki oyun verileri</strong> (ilerleme, jetonlar, ayarlar, satın alma kayıtları): uygulamayı kaldırın ya da
+  Android Ayarlar &rsaquo; Uygulamalar &rsaquo; TRIS &rsaquo; Depolama &rsaquo; <em>Verileri temizle</em>'ye basın. Hepsi hemen silinir.</li>
+  <li><strong>Firebase'deki istatistik ve hata kayıtları:</strong> bunlar yalnızca rastgele bir kurulum kimliğine bağlıdır.
+  Uygulamayı kaldırdığınızda bu kimlik geçersiz olur ve yeni kayıtlar sizinle eşleştirilemez.</li>
+  <li><strong>Bize yazarak silme talebi:</strong> <a href="mailto:siyogostudio@gmail.com?subject=TRIS%20veri%20silme">siyogostudio@gmail.com</a>
+  adresine "TRIS veri silme" konulu bir e-posta gönderin. Talebinizi 30 gün içinde yanıtlar, bize ulaşan verileri
+  (e-posta yazışmaları dahil) sileriz.</li>
+</ul>
+<p>Satın almalarınızın ödeme kayıtları Google Play'de tutulur; bunlar için Google hesabınızın ayarlarını kullanın.</p>
+
+<h2>10. Bu politikadaki değişiklikler</h2>
+<p>Politika güncellendiğinde bu sayfadaki "son güncelleme" tarihi değişir. Veri kullanımını etkileyen değişiklikler
+yayına alınmadan önce burada yayımlanır.</p>
+
+<h2>11. İletişim</h2>
+<p>Sorularınız için: <a href="mailto:siyogostudio@gmail.com">siyogostudio@gmail.com</a></p>
+
+<footer>
+  TRIS · Siyogo
+  <br>
+  <a href="./privacy-en.html">English version</a>
+</footer>
+
+</div>
+</body>
+</html>

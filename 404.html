@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayfa bulunamadı — Siyogo</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0D0B0A">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="/siyogo-favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fredoka:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root { --night: #0D0B0A; --line: #2B231B; --cream: #FAF6F0; --sand: #C7B6A3; --coffee: #8A5A2B; --coffee-light: #CF9A62; --pupil: #2A1D12; }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--night); color: var(--cream);
+    font: 400 18px/1.55 "Bricolage Grotesque", system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+    display: grid; place-items: center; text-align: center; padding: 24px 16px;
+    background-image: radial-gradient(ellipse min(600px, 100vw) 380px at 50% 42%, rgba(138, 90, 43, .28), transparent 72%);
+  }
+  ::selection { background: var(--coffee); color: var(--cream); }
+  /* Ana sayfadaki göz logosunun ölçüleri (Fredoka 700), burada gözler kapalı-açık kırpar */
+  .logo { font: 700 clamp(72px, 18vw, 150px)/1.21 Fredoka, sans-serif; display: inline-flex; white-space: nowrap; }
+  .o { position: relative; color: transparent; }
+  .eye {
+    position: absolute; left: calc(.279em - .265em); top: calc(.7275em - .265em);
+    width: .53em; height: .53em; border-radius: 50%; background: var(--cream); display: grid; place-items: center;
+    animation: wink 3.2s ease-in-out infinite;
+  }
+  .o.right .eye { animation-delay: .12s; }
+  .pupil { width: .24em; height: .24em; border-radius: 50%; background: var(--pupil); animation: search 3.2s ease-in-out infinite; }
+  @keyframes wink { 0%, 86%, 100% { transform: scaleY(1); } 91% { transform: scaleY(.08); } }
+  @keyframes search { 0%, 100% { transform: translateX(-.09em); } 45% { transform: translateX(.09em); } }
+  h1 { margin: 20px 0 8px; font-size: clamp(26px, 4vw, 36px); font-weight: 700; letter-spacing: -.02em; }
+  p { margin: 0 auto; max-width: 30ch; color: var(--sand); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; margin-top: 32px; }
+  a { color: inherit; }
+  .home {
+    display: inline-flex; align-items: center; min-height: 56px; padding: 0 26px; border-radius: 16px;
+    background: var(--cream); color: var(--night); text-decoration: none; font-weight: 700; transition: transform .2s;
+  }
+  .home:hover { transform: translateY(-2px); }
+  .alt { display: inline-flex; align-items: center; min-height: 56px; padding: 0 8px; color: var(--sand); font-weight: 600; text-underline-offset: 6px; text-decoration-color: var(--coffee); }
+  .alt:hover { color: var(--cream); }
+  a:focus-visible { outline: 2px solid var(--coffee-light); outline-offset: 4px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" aria-hidden="true">siy<span class="o">o<span class="eye"><span class="pupil"></span></span></span>g<span class="o right">o<span class="eye"><span class="pupil"></span></span></span></div>
+  <h1 data-t="title">Bu sayfayı bulamadık</h1>
+  <p data-t="text">Aradığın sayfa taşınmış ya da hiç olmamış olabilir.</p>
+  <div class="actions">
+    <a class="home" href="/" data-t="home">Ana sayfaya dön</a>
+    <a class="alt" href="/tris" data-t="game">TRIS'e bak</a>
+  </div>
+</main>
+<script>
+  const EN = { title: "We couldn't find this page", text: 'The page you were looking for may have moved, or never existed.', home: 'Back to home', game: 'See TRIS' };
+  let lang = 'tr';
+  try { lang = localStorage.getItem('tris_lang') || ((navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en'); } catch (e) {}
+  if (lang === 'en') {
+    document.documentElement.lang = 'en';
+    document.title = 'Page not found — Siyogo';
+    document.querySelectorAll('[data-t]').forEach(el => { el.textContent = EN[el.dataset.t]; });
+    document.querySelector('.alt').href = '/tris?lang=en';
+  }
+</script>
+</body>
+</html>

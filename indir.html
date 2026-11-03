@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRIS İndir</title>
+<meta name="description" content="TRIS: Blok Bulmaca & Patlat — Android'de ücretsiz bulmaca oyunu.">
+<meta property="og:title" content="TRIS: Blok Bulmaca & Patlat">
+<meta property="og:description" content="Parçaları katman katman diz, 2000 bulmacayı çöz, Patlat'ta rekor kır!">
+<meta property="og:image" content="https://siyogostudio.github.io/img/og_tr.jpg">
+<meta property="og:url" content="https://siyogostudio.github.io/indir">
+<meta name="theme-color" content="#66AE72">
+<link rel="icon" href="favicon.png">
+<script>
+  // Oyundaki paylaşım linkleri ve QR buraya gelir (src/utils/links.ts).
+  // Kapalı testte Play linki gruba katılmamış kişiye "öğe bulunamadı" der;
+  // o yüzden önce katılma adımları gösterilir. Yayına çıkınca LIVE = true
+  // yapıp `firebase deploy --only hosting` yeter: sayfa doğrudan Play'e atar.
+  var LIVE = false;
+  var PKG = 'com.siyogostudio.tris';
+  var q = new URLSearchParams(location.search);
+  var src = (q.get('src') || 'web').replace(/[^a-z0-9_-]/gi, '').slice(0, 20) || 'web';
+  var STORE = 'https://play.google.com/store/apps/details?id=' + PKG +
+    '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=share');
+  if (LIVE) location.replace(STORE);
+</script>
+<style>
+  :root {
+    --bg: #F5F0E8; --surface: #FFFDF8; --ink: #2B2416; --muted: #6B5E48;
+    --green: #4CAF50; --green-dark: #2E7D32; --border: #E6DCCB;
+    --shadow: 0 10px 30px rgba(60, 45, 20, .12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1B1A17; --surface: #25231F; --ink: #F2EDE4; --muted: #B5AC9C;
+      --green: #66BB6A; --green-dark: #81C784; --border: #3A362F;
+      --shadow: 0 10px 30px rgba(0, 0, 0, .4);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 32px 16px 48px; }
+  .head { text-align: center; }
+  .head img { width: 84px; height: 84px; border-radius: 20px; box-shadow: var(--shadow); }
+  h1 { font-size: 26px; margin: 14px 0 6px; line-height: 1.2; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  li {
+    background: var(--surface); border: 1.5px solid var(--border); border-radius: 18px;
+    padding: 16px; display: grid; grid-template-columns: 36px 1fr; gap: 12px; align-items: start;
+  }
+  .n {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--green); color: #fff;
+    font-weight: 800; display: grid; place-items: center;
+  }
+  li p { margin: 2px 0 10px; font-weight: 600; }
+  .btn {
+    display: block; text-align: center; text-decoration: none; font-weight: 800;
+    background: var(--green); color: #fff; border-radius: 14px; padding: 13px 16px;
+    box-shadow: 0 4px 0 var(--green-dark);
+  }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--green-dark); }
+  .note {
+    margin: 20px 0 0; padding: 14px 16px; border-radius: 14px; font-size: 15px;
+    background: var(--surface); border: 1.5px dashed var(--border); color: var(--muted);
+  }
+  .note b { color: var(--ink); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="head">
+    <img src="img/icon.png" alt="TRIS">
+    <h1 data-t="title">TRIS: Blok Bulmaca & Patlat</h1>
+    <p class="lead" data-t="lead">Oyun şu an erken erişimde. 3 adımda katıl, ücretsiz indir:</p>
+  </div>
+  <ol>
+    <li><span class="n">1</span><div>
+      <p data-t="s1">Test grubuna katıl</p>
+      <a class="btn" href="https://groups.google.com/g/tris-testers" target="_blank" rel="noopener" data-t="b1">Gruba katıl</a>
+    </div></li>
+    <li><span class="n">2</span><div>
+      <p data-t="s2">“Test kullanıcısı ol” düğmesine bas</p>
+      <a class="btn" href="https://play.google.com/apps/testing/com.siyogostudio.tris" target="_blank" rel="noopener" data-t="b2">Test kullanıcısı ol</a>
+    </div></li>
+    <li><span class="n">3</span><div>
+      <p data-t="s3">Oyunu Google Play'den indir</p>
+      <a class="btn" id="store" href="https://play.google.com/store/apps/details?id=com.siyogostudio.tris" data-t="b3">Google Play'de aç</a>
+    </div></li>
+  </ol>
+  <p class="note" data-t="note"><b>Önemli:</b> Üç adımda da telefonundaki Play Store'da açık olan Gmail hesabını kullan. Katıldıktan sonra oyunun görünmesi birkaç dakika sürebilir; “öğe bulunamadı” derse biraz bekleyip tekrar dene.</p>
+</main>
+<script>
+  document.getElementById('store').href = STORE;
+  if (!/^tr\b/i.test(navigator.language || '')) {
+    var en = {
+      lead: 'The game is in early access. Join in 3 steps and download it for free:',
+      s1: 'Join the tester group', b1: 'Join the group',
+      s2: 'Tap “Become a tester”', b2: 'Become a tester',
+      s3: 'Download the game from Google Play', b3: 'Open in Google Play',
+      note: '<b>Important:</b> Use the same Gmail account that is signed in to Play Store on your phone for all three steps. The game may take a few minutes to show up after you join; if it says “item not found”, wait a bit and try again.'
+    };
+    document.documentElement.lang = 'en';
+    document.title = 'Get TRIS';
+    document.querySelectorAll('[data-t]').forEach(function (el) {
+      var v = en[el.getAttribute('data-t')];
+      if (v) el.innerHTML = v;
+    });
+  }
+</script>
+</body>
+</html>
