@@ -6,7 +6,7 @@
 <title>TRIS İndir</title>
 <meta name="description" content="TRIS: Blok Bulmaca & Patlat — Android'de ücretsiz bulmaca oyunu.">
 <meta property="og:title" content="TRIS: Blok Bulmaca & Patlat">
-<meta property="og:description" content="Parçaları katman katman diz, 2000 bulmacayı çöz, Patlat'ta rekor kır!">
+<meta property="og:description" content="Parçaları katman katman diz, 2400+ bulmacayı çöz, Patlat'ta rekor kır!">
 <meta property="og:image" content="https://siyogostudio.github.io/img/og_tr.jpg">
 <meta property="og:url" content="https://siyogostudio.github.io/indir">
 <meta name="theme-color" content="#66AE72">
@@ -16,7 +16,7 @@
   // Kapalı testte Play linki gruba katılmamış kişiye "öğe bulunamadı" der;
   // o yüzden önce katılma adımları gösterilir. Yayına çıkınca LIVE = true
   // yapıp `firebase deploy --only hosting` yeter: sayfa doğrudan Play'e atar.
-  var LIVE = false;
+  var LIVE = true;
   var PKG = 'com.siyogostudio.tris';
   var q = new URLSearchParams(location.search);
   var src = (q.get('src') || 'web').replace(/[^a-z0-9_-]/gi, '').slice(0, 20) || 'web';
